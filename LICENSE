@@ -1,0 +1,101 @@
+Dik Dur
+Copyright (c) 2026 Deniz Yurd. All rights reserved.
+
+Türkçe metin aşağıdadır.
+
+This is not an open source license.
+
+1. Ownership. Dik Dur (the program, its installer, source code,
+   documentation, images, name and logo) belongs to Deniz Yurd and is
+   protected by copyright law.
+
+2. Free use. You may download the official installer from
+   https://github.com/ejdenal1/dikdur/releases, install it on the computers
+   you use and use it for yourself, free of charge.
+
+3. Restrictions. Without prior written permission you may not:
+   a. copy, redistribute, publish, sell, rent, lend or sublicense the
+      program or any part of it (share a link to the official release page
+      instead);
+   b. modify the program or create derivative works from it;
+   c. decompile, disassemble or otherwise reverse engineer the program, or
+      try to obtain its source code, except where the law expressly allows
+      this despite this restriction;
+   d. use the program or any part of it in another product or service;
+   e. remove or change copyright or license notices;
+   f. use the name "Dik Dur" or its logo for another product or service.
+
+4. Source code. The source code is not published, and no right to it is
+   granted.
+
+5. Third-party components. The program includes third-party components,
+   among them Python, Tcl/Tk, OpenCV, Pillow and Google's MediaPipe Pose
+   Landmarker model. They come under their own licenses, listed in
+   THIRD-PARTY-NOTICES.txt next to the installed program. Nothing in this
+   license limits the rights those licenses give you.
+
+6. Not a medical device. Dik Dur is not a medical device. It does not
+   diagnose, treat or prevent any condition. If you have pain or a health
+   problem, see a health professional.
+
+7. No warranty. The program is provided "as is", without warranty of any
+   kind. To the extent permitted by law, Deniz Yurd is not liable for any
+   damage arising from its use.
+
+8. Termination. If you break these terms, your permission to use the
+   program ends automatically, and you must delete it.
+
+Permission requests and questions: https://forms.gle/Zj39qvtafPZauZE57
+
+------------------------------------------------------------------------
+
+Dik Dur
+Telif hakkı (c) 2026 Deniz Yurd. Tüm hakları saklıdır.
+
+Bu bir açık kaynak lisansı değildir.
+
+1. Sahiplik. Dik Dur (program, kurulum dosyası, kaynak kodu, belgeleri,
+   görselleri, adı ve logosu) Deniz Yurd'a aittir ve telif hakkıyla
+   korunur.
+
+2. Ücretsiz kullanım. Resmî kurulum dosyasını
+   https://github.com/ejdenal1/dikdur/releases adresinden indirip
+   kullandığın bilgisayarlara kurabilir ve kendin için ücretsiz
+   kullanabilirsin.
+
+3. Kısıtlamalar. Önceden yazılı izin almadan:
+   a. programı ya da bir parçasını kopyalayıp dağıtamaz, yayımlayamaz,
+      satamaz, kiralayamaz, ödünç veremez ya da başkasına lisanslayamazsın
+      (onun yerine resmî sürüm sayfasının bağlantısını paylaş);
+   b. programı değiştiremez, ondan türev çalışma oluşturamazsın;
+   c. programı kaynak koda geri çeviremez, çözümleyemez ya da başka bir
+      yolla tersine mühendislik yapamaz, kaynak kodunu elde etmeye
+      çalışamazsın; yasanın bu kısıtlamaya rağmen açıkça izin verdiği
+      durumlar saklıdır;
+   d. programı ya da bir parçasını başka bir üründe ya da hizmette
+      kullanamazsın;
+   e. telif ve lisans bildirimlerini kaldıramaz ya da değiştiremezsin;
+   f. "Dik Dur" adını ya da logosunu başka bir ürün ya da hizmet için
+      kullanamazsın.
+
+4. Kaynak kodu. Kaynak kodu yayımlanmamıştır; üzerinde hiçbir hak
+   verilmez.
+
+5. Üçüncü taraf bileşenler. Program üçüncü tarafların bileşenlerini
+   içerir; aralarında Python, Tcl/Tk, OpenCV, Pillow ve Google'ın MediaPipe
+   Pose Landmarker modeli vardır. Bunlar kendi lisanslarıyla gelir ve kurulu
+   programın yanındaki THIRD-PARTY-NOTICES.txt dosyasında listelenir. Bu
+   lisans, o lisansların sana tanıdığı hakları kısıtlamaz.
+
+6. Tıbbi cihaz değildir. Dik Dur tıbbi bir cihaz değildir. Herhangi bir
+   rahatsızlığı teşhis etmez, tedavi etmez ya da önlemez. Ağrın ya da bir
+   sağlık sorunun varsa bir sağlık uzmanına danış.
+
+7. Garanti yoktur. Program "olduğu gibi", hiçbir garanti verilmeden
+   sağlanır. Yasanın izin verdiği ölçüde Deniz Yurd, kullanımından doğan
+   hiçbir zarardan sorumlu değildir.
+
+8. Sona erme. Bu koşulları çiğnersen programı kullanma iznin kendiliğinden
+   sona erer ve programı silmen gerekir.
+
+İzin istekleri ve sorular: https://forms.gle/Zj39qvtafPZauZE57

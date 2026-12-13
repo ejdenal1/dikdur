@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dik Dur: Windows için sessiz bir duruş koçu</title>
+<meta name="description" content="Dik Dur, kameranla nasıl oturduğunu izleyen bir Windows duruş koçu. Kamburluk 30 saniye sürerse ekranın köşesinde kısa bir not gösterir, dik otururken hiçbir şey göstermez. Görüntü bilgisayarından çıkmaz.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16202A">
+<link rel="icon" href="img/simge.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ejdenal1.github.io/dikdur/">
+<link rel="alternate" hreflang="tr" href="https://ejdenal1.github.io/dikdur/">
+<link rel="alternate" hreflang="en" href="https://ejdenal1.github.io/dikdur/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dik Dur">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Dik Dur: Windows için sessiz bir duruş koçu">
+<meta property="og:description" content="Kamburlaşınca köşede kısa bir not, dik otururken hiçbir şey. Görüntü bilgisayarından çıkmaz.">
+<meta property="og:url" content="https://ejdenal1.github.io/dikdur/">
+<meta property="og:image" content="https://ejdenal1.github.io/dikdur/img/paylasim.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dik Dur simgesi ve panosu">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  /* Dil: ?lang=tr|en; yoksa tarayicinin dil sirasi; ikisi de yoksa Ingilizce.
+     Sayfa cizilmeden secilir ki once yanlis dil gorunmesin. */
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = q === "tr" || q === "en" ? q : null;
+    var ls = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < ls.length && !l; i++) {
+      var c = String(ls[i]).toLowerCase().slice(0, 2);
+      if (c === "tr" || c === "en") l = c;
+    }
+    l = l || "en";
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute("data-lang", l);
+  })();
+</script>
+<style>
+  /* Renkler ve yazilar uygulamanin kendi degerleri (posture/ui/theme.py).
+     Adacayi, bal ve tugla yalnizca durus durumunu anlatir; ayrica vurgu
+     rengi yok. */
+  :root {
+    --murekkep: #16202A;
+    --yuzey: #1E2A36;
+    --kemik: #ECE6DA;
+    --sis: #8E9AA6;
+    --adacayi: #5CC58C;
+    --bal: #E3AE4C;
+    --tugla: #DE6A52;
+    --cizgi: #2C3A48;
+    --masa: #243240;
+    --display: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+    --tall: "Bahnschrift SemiCondensed", Bahnschrift, "DIN Condensed", "Arial Narrow", system-ui, sans-serif;
+    --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+    color-scheme: dark;
+  }
+  :root[data-lang="tr"] [data-l="en"],
+  :root[data-lang="en"] [data-l="tr"] { display: none !important; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--murekkep);
+    color: var(--kemik);
+    font: 400 1.125rem/1.6 var(--text);
+  }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; text-wrap: balance; }
+  h1 {
+    font-family: var(--tall);
+    font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+  h2 { font-size: clamp(1.875rem, 1.35rem + 1.7vw, 2.75rem); line-height: 1.08; max-width: 40rem; }
+  h3 { font-size: 1.3125rem; line-height: 1.25; }
+  p { margin: 0; }
+  a {
+    color: var(--kemik);
+    text-decoration-color: var(--sis);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  a:hover { text-decoration-color: var(--kemik); }
+  :focus-visible { outline: 2px solid var(--kemik); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; }
+
+  .wrap { width: min(calc(100% - 2 * var(--pad)), 70rem); margin-inline: auto; }
+  .atla { position: absolute; left: -999px; top: 0; }
+  .atla:focus {
+    left: 1rem; top: 1rem; z-index: 10; padding: 0.5rem 0.75rem;
+    background: var(--kemik); color: var(--murekkep); border-radius: 6px;
+  }
+  .gizli {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* ust serit */
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
+  .marka {
+    display: inline-flex; align-items: center; gap: 0.625rem;
+    color: var(--kemik); text-decoration: none;
+    font: 600 1.25rem/1 var(--display);
+  }
+  .marka svg { width: 28px; height: 28px; }
+  .dil {
+    font: 500 1rem/1 var(--text); color: var(--kemik);
+    background: none; border: 1px solid var(--cizgi); border-radius: 8px;
+    padding: 0.5rem 0.875rem; cursor: pointer;
+  }
+  .dil:hover { border-color: var(--sis); }
+
+  /* giris */
+  .giris {
+    display: grid; align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    padding-block: clamp(2rem, 7vh, 5.5rem) clamp(2.5rem, 6vh, 4rem);
+  }
+  @media (min-width: 60rem) {
+    .giris { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  }
+  .on-soz { margin-top: 1.5rem; max-width: 33rem; font-size: 1.1875rem; }
+  .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+  .dugme {
+    display: inline-block; padding: 1rem 1.375rem; border-radius: 10px;
+    background: var(--kemik); color: var(--murekkep); text-decoration: none;
+    font: 600 1.0625rem/1 var(--display);
+  }
+  .dugme:hover { background: #FBF8F2; }
+  .ince { margin-top: 1rem; color: var(--sis); font-size: 0.9375rem; }
+
+  /* deneme: masa, kose uyarisi, kaydirici */
+  .deneme { margin: 0; }
+  .masa {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    background: var(--masa); border-radius: 16px;
+  }
+  .pencere {
+    position: absolute; left: 6%; top: 8%; width: 64%; height: 76%;
+    display: flex; flex-direction: column; gap: clamp(7px, 1.6vw, 13px);
+    padding: clamp(28px, 4.6vw, 44px) 9% 0;
+    background: var(--yuzey); border-radius: 8px; overflow: hidden;
+  }
+  .pencere::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 11%;
+    background: var(--cizgi);
+  }
+  .pencere i { display: block; flex: none; width: 88%; height: clamp(5px, 0.9vw, 8px); border-radius: 99px; background: var(--cizgi); }
+  .pencere i:nth-child(3n + 1) { width: 60%; }
+  .uyari {
+    position: absolute; right: 4%; bottom: 7%; width: min(62%, 19rem);
+    padding: 0.875rem 1rem;
+    background: var(--murekkep); border-left: 4px solid var(--tugla); border-radius: 4px;
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.2s ease-in, transform 0.2s ease-in, visibility 0s linear 0.2s;
+  }
+  .uyari.acik {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out, visibility 0s;
+  }
+  .uyari b { display: block; font: 600 1.0625rem/1.2 var(--display); }
+  .uyari span { display: block; margin-top: 0.375rem; font-size: clamp(0.75rem, 0.55rem + 0.6vw, 0.875rem); line-height: 1.45; }
+
+  .durum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; }
+  .simge { width: 44px; height: 44px; flex: none; }
+  .simge circle { fill: var(--adacayi); transition: fill 0.3s; }
+  .simge line { transform-box: view-box; transform-origin: 50% 50%; transition: transform 0.3s; }
+  .simge[data-s="1"] circle { fill: var(--bal); }
+  .simge[data-s="2"] circle { fill: var(--tugla); }
+  .durum label { display: block; color: var(--sis); font-size: 0.9375rem; line-height: 1.2; }
+  .durum output { display: block; font: 600 1.375rem/1.2 var(--display); color: var(--adacayi); }
+  .durum output[data-s="1"] { color: var(--bal); }
+  .durum output[data-s="2"] { color: var(--tugla); }
+  .sure { margin-left: auto; display: flex; align-items: center; gap: 0.625rem; color: var(--sis); font-size: 0.9375rem; }
+  .sure .iz { width: 5.5rem; height: 6px; border-radius: 3px; background: var(--cizgi); overflow: hidden; }
+  .sure .dolu {
+    display: block; height: 100%; background: var(--tugla);
+    transform-origin: left center; transform: scaleX(0); transition: transform 0.1s linear;
+  }
+
+  .kaydir { margin-top: 0.75rem; }
+  .kaydir input {
+    display: block; width: 100%; height: 32px; margin: 0;
+    -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+  }
+  /* Bolgeler uygulamanin esikleri: skor <= 0,65 dik, >= 1,0 kambur; kaydirici 0..1,4 */
+  .kaydir input::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--adacayi) 0 46.4%, var(--bal) 46.4% 71.4%, var(--tugla) 71.4%);
+  }
+  .kaydir input::-moz-range-track {
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--adacayi) 0 46.4%, var(--bal) 46.4% 71.4%, var(--tugla) 71.4%);
+  }
+  .kaydir input::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px;
+    border-radius: 50%; background: var(--kemik); border: 3px solid var(--murekkep);
+  }
+  .kaydir input::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--kemik); border: 3px solid var(--murekkep);
+  }
+  .uclar { display: flex; justify-content: space-between; color: var(--sis); font-size: 0.9375rem; }
+  .butce { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1rem; color: var(--sis); font-size: 0.9375rem; }
+  .tikler { display: inline-flex; gap: 5px; }
+  .tikler i { width: 6px; height: 18px; border-radius: 3px; background: var(--cizgi); }
+  .tikler i.dolu { background: var(--kemik); }
+  .deneme figcaption { margin-top: 0.75rem; color: var(--sis); font-size: 0.9375rem; }
+  .sifirla {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; color: var(--kemik);
+    text-decoration: underline; text-decoration-color: var(--sis); text-underline-offset: 0.22em;
+  }
+
+  /* bolumler */
+  .bolum { padding-block: clamp(3rem, 5.5vw, 4.75rem); }
+  .metin { margin-top: 1.25rem; max-width: 38rem; }
+  .metin + .metin { margin-top: 1rem; }
+  h3 + .metin, h3 + .metin + .metin { margin-top: 0.625rem; }
+  .soluk { color: var(--sis); }
+
+  .kurallar { display: grid; gap: 2rem; max-width: 54rem; margin: 3rem 0 0; }
+  .kurallar div { display: grid; gap: 0.375rem; }
+  @media (min-width: 45rem) {
+    .kurallar div { grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; align-items: baseline; }
+  }
+  .kurallar dt { font: 600 1.5rem/1.15 var(--display); }
+  .kurallar dd { margin: 0; max-width: 34rem; }
+
+  .ekran { margin: 3rem 0 0; }
+  .ekran + .ekran { margin-top: 4rem; }
+  .ekran img { display: block; width: 100%; border: 1px solid var(--cizgi); border-radius: 12px; }
+  .ekran figcaption { margin-top: 0.875rem; max-width: 40rem; color: var(--sis); font-size: 0.9375rem; }
+  .ekran.pano { max-width: 55rem; }
+
+  .adimlar { list-style: none; counter-reset: adim; display: grid; gap: 2rem; max-width: 46rem; margin: 3rem 0 0; padding: 0; }
+  .adimlar li { counter-increment: adim; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; }
+  .adimlar li::before { content: counter(adim); font: 600 2rem/1 var(--display); color: var(--sis); }
+  .adimlar p { margin-top: 0.375rem; }
+  .gizlilik { margin-top: 3.5rem; max-width: 46rem; }
+
+  .kayit { display: grid; gap: 2.5rem; margin-top: 3rem; align-items: center; }
+  @media (min-width: 52rem) { .kayit { grid-template-columns: minmax(0, 38rem) auto; gap: 5rem; } }
+  .cubuklar { display: flex; align-items: flex-end; gap: 2.75rem; }
+  .cubuk { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .cubuk b { font: 600 1.75rem/1 var(--display); font-variant-numeric: tabular-nums; }
+  .cubuk i { display: block; width: 14px; border-radius: 7px; background: var(--sis); }
+  .cubuk.sonra i { background: var(--kemik); }
+  .cubuk span { color: var(--sis); font-size: 0.9375rem; }
+  .birim { margin-top: 0.75rem; color: var(--sis); font-size: 0.9375rem; }
+  .notlar { display: grid; gap: 2.5rem 3.5rem; margin-top: 4.5rem; max-width: 64rem; }
+  @media (min-width: 48rem) { .notlar { grid-template-columns: 1fr 1fr; } }
+  .notlar p { margin-top: 0.625rem; }
+  .teknoloji { margin-top: 3.5rem; max-width: 44rem; }
+
+  .yol { list-style: none; position: relative; max-width: 42rem; margin: 3rem 0 0; padding: 0 0 0 1.75rem; }
+  .yol::before {
+    content: ""; position: absolute; left: 5px; top: 0.5rem; bottom: 2.6rem;
+    width: 2px; border-radius: 1px; background: var(--cizgi);
+  }
+  .yol li { position: relative; padding-bottom: 2rem; }
+  .yol li::before {
+    content: ""; position: absolute; left: calc(-1.75rem + 1px); top: 0.45rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--murekkep); border: 2px solid var(--sis);
+  }
+  .yol li:last-child::before { background: var(--kemik); border-color: var(--kemik); }
+  .yol time { display: block; font: 600 1.125rem/1.2 var(--display); color: var(--sis); }
+  .yol p { margin-top: 0.25rem; }
+
+  footer { border-top: 1px solid var(--cizgi); padding-block: 2rem 3rem; color: var(--sis); font-size: 0.9375rem; }
+  footer .wrap { display: grid; gap: 0.75rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0s !important; transition-delay: 0s !important;
+      animation: none !important; scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="atla" href="#ana"><span data-l="tr">İçeriğe geç</span><span data-l="en">Skip to content</span></a>
+
+<header class="wrap bar">
+  <a class="marka" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#5CC58C"/><line x1="16" y1="10" x2="16" y2="22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
+    Dik Dur
+  </a>
+  <button class="dil" id="dil" type="button">
+    <span data-l="tr" lang="en">English</span><span data-l="en" lang="tr">Türkçe</span>
+  </button>
+</header>
+
+<main id="ana">
+  <section class="wrap giris">
+    <div>
+      <h1>
+        <span data-l="tr" lang="tr">Dik otururken hiçbir şey göstermez.</span>
+        <span data-l="en" lang="en">Nothing shows while you sit tall.</span>
+      </h1>
+      <p class="on-soz" data-l="tr" lang="tr">Dik Dur, Windows için bir duruş koçu. Kameranla nasıl oturduğunu izler; kamburluk 30 saniye sürerse ekranın köşesinde kısa bir not gösterir. Görüntü bilgisayarından çıkmaz.</p>
+      <p class="on-soz" data-l="en" lang="en">Dik Dur (Turkish for “sit up straight”) is a posture coach for Windows. It watches how you sit through your webcam, and when a slouch lasts 30 seconds, a short note appears in the corner of your screen. Video never leaves your computer.</p>
+      <div class="eylem">
+        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/latest"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
+        <a href="https://github.com/ejdenal1/dikdur"><span data-l="tr">GitHub sayfası</span><span data-l="en">GitHub page</span></a>
+      </div>
+      <p class="ince" data-l="tr" lang="tr">Ücretsiz. Windows 10 ve 11 (64 bit) için; bir kamera gerekir.</p>
+      <p class="ince" data-l="en" lang="en">Free. For Windows 10 and 11 (64-bit); you need a webcam.</p>
+    </div>
+
+    <figure class="deneme">
+      <div class="masa" aria-hidden="true">
+        <div class="pencere"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="uyari" id="uyari"><b></b><span></span></div>
+      </div>
+      <div class="durum">
+        <svg class="simge" id="simge" viewBox="0 0 32 32" aria-hidden="true" data-s="0"><circle cx="16" cy="16" r="15"/><line x1="16" y1="10" x2="16" y2="22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
+        <div>
+          <label for="durus"><span data-l="tr">Duruşun</span><span data-l="en">Your posture</span></label>
+          <output id="durum-ad" for="durus" data-s="0"></output>
+        </div>
+        <div class="sure" aria-hidden="true">
+          <span class="iz"><span class="dolu" id="sure-dolu"></span></span>
+          <span data-l="tr">30 sn kuralı</span><span data-l="en">30 s rule</span>
+        </div>
+      </div>
+      <div class="kaydir">
+        <input type="range" id="durus" min="0" max="100" step="1" value="0" aria-describedby="deneme-not">
+        <div class="uclar" aria-hidden="true">
+          <span><span data-l="tr">dik</span><span data-l="en">tall</span></span>
+          <span><span data-l="tr">kambur</span><span data-l="en">slouched</span></span>
+        </div>
+      </div>
+      <div class="butce">
+        <span class="tikler" id="tikler" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="butce-sayi"></span>
+      </div>
+      <p class="butce" id="butce-dolu" hidden>
+        <span id="butce-not"></span>
+        <button class="sifirla" id="sifirla" type="button"><span data-l="tr">Baştan al</span><span data-l="en">Start over</span></button>
+      </p>
+      <figcaption id="deneme-not">
+        <span data-l="tr" lang="tr">Dene: kaydırıcıyı kambura çek ve bekle. Uygulamada 30 saniye, burada 3.</span>
+        <span data-l="en" lang="en">Try it: drag the slider to slouched and wait. It takes 30 seconds in the app, 3 here.</span>
+      </figcaption>
+      <p class="gizli" id="duyuru" role="status" aria-live="polite"></p>
+    </figure>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-kural">
+    <div class="wrap">
+      <h2 id="b-kural"><span data-l="tr">Tek bir kural: odağını bozmamalı</span><span data-l="en">One rule: never break your focus</span></h2>
+      <p class="metin" data-l="tr" lang="tr">Uzun çalışma günlerinden sonra boynum ağrımaya başladı. Denediğim duruş uygulamaları ya sürekli dırdır ediyor ya da kamera görüntüsünü bir yere gönderiyordu. Ben de kendiminkini yaptım ve her kararı bu kurala bağladım.</p>
+      <p class="metin" data-l="en" lang="en">After long days at the desk, my neck started to hurt. The posture apps I tried either nagged all the time or sent my camera feed somewhere. So I built my own and held every decision to this rule.</p>
+      <dl class="kurallar" data-l="tr" lang="tr">
+        <div><dt>30 saniye</dt><dd>Kısa bir eğilme uyarı sayılmaz. Kamburluk 30 saniye sürmeden hiçbir şey çıkmaz.</dd></div>
+        <div><dt>Saatte en fazla 4</dt><dd>Son bir saatte dört uyarı çıktıysa yenisi çıkmaz.</dd></div>
+        <div><dt>Masada değilsen hiç</dt><dd>Ayaktayken ya da uzaktayken uyarı yok. Masana ya da telefonuna aşağı bakmak da boyun uyarısı başlatmaz.</dd></div>
+        <div><dt>Klavye sende kalır</dt><dd>Uyarı, yazdığın pencereden odağı almaz. Yanıtlanacak düğmesi yoktur, kendiliğinden kaybolur.</dd></div>
+      </dl>
+      <dl class="kurallar" data-l="en" lang="en">
+        <div><dt>30 seconds</dt><dd>A brief lean is not a slouch. Nothing appears until a slouch lasts 30 seconds.</dd></div>
+        <div><dt>At most 4 an hour</dt><dd>If four alerts appeared in the last hour, no new one does.</dd></div>
+        <div><dt>Away means silent</dt><dd>No alerts while you stand or step away, and looking down at your desk or phone does not start a neck alert.</dd></div>
+        <div><dt>Your keyboard stays yours</dt><dd>The alert never takes focus from the window you are typing in. It has no buttons to answer and fades by itself.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-gor">
+    <div class="wrap">
+      <h2 id="b-gor"><span data-l="tr">Ne görürsün</span><span data-l="en">What you see</span></h2>
+      <figure class="ekran pano">
+        <img data-l="tr" src="img/pano-tr.png" width="880" height="611" loading="lazy" alt="Dik Dur panosu: bugün dik oturulan sürenin oranı, günün şeridi, son yedi gün ve son sekiz hafta.">
+        <img data-l="en" src="img/pano-en.png" width="880" height="611" loading="lazy" alt="The Dik Dur dashboard: the share of today spent sitting tall, the day strip, the last seven days and the last eight weeks.">
+        <figcaption>
+          <span data-l="tr" lang="tr">Pano: bugün ne kadar dik oturduğun, kısa bir koç cümlesi, son yedi gün ve son sekiz hafta. Yalnızca bilgisayarındaki sayıları okur.</span>
+          <span data-l="en" lang="en">Dashboard: how much of today you sat tall, a short coach line, the last seven days and the last eight weeks. It reads only the numbers on your computer.</span>
+        </figcaption>
+      </figure>
+      <figure class="ekran">
+        <img data-l="tr" src="img/kalibrasyon-tr.png" width="1120" height="587" loading="lazy" alt="Rehberli kalibrasyon penceresi: canlı kamera önizlemesi ve adımlar.">
+        <img data-l="en" src="img/kalibrasyon-en.png" width="1103" height="587" loading="lazy" alt="The guided calibration window: a live camera preview and the steps.">
+        <figcaption>
+          <span data-l="tr" lang="tr">Rehberli kalibrasyon: yarım dakika her zamanki gibi çalışırken dik otur, sonra üç kısa adımda her zamanki kamburluğunu göster. Hiç yapmadığın bir hareketin adımını geçebilirsin.</span>
+          <span data-l="en" lang="en">Guided calibration: sit tall for half a minute while you work as usual, then show your usual slouch in three short steps. You can skip the step of a movement you never make.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-nasil">
+    <div class="wrap">
+      <h2 id="b-nasil"><span data-l="tr">Nasıl çalışır</span><span data-l="en">How it works</span></h2>
+      <ol class="adimlar" data-l="tr" lang="tr">
+        <li><div><h3>Kare</h3><p>Kamera karesi bilgisayarında işlenir ve hemen atılır. Hiçbir kare kaydedilmez ya da gönderilmez.</p></div></li>
+        <li><div><h3>Noktalar</h3><p>Google'ın MediaPipe Pose Landmarker modeli yüz ve omuz noktalarını bulur.</p></div></li>
+        <li><div><h3>Beş kanal</h3><p>Noktalar ölçekten bağımsız beş ölçüye dönüşür: boyun kısalması, başın öne düşmesi, ekrana yaklaşma, omuzların öne yuvarlanması ve yana yatma.</p></div></li>
+        <li><div><h3>Skor</h3><p>Her kanal kendi eşiğiyle karşılaştırılır; en büyük oran duruş skorudur. Kalibrasyonda abartılı bir hareket eşiği gevşetmez, yani özensiz bir kalibrasyon gerçek kamburluğu gizleyemez.</p></div></li>
+        <li><div><h3>Zamanlama</h3><p>Kısa bir ısınma, masaya dönünce yerleşme süresi, 30 saniye kuralı ve saatlik bütçe, uyarının çıkıp çıkmayacağına karar verir.</p></div></li>
+      </ol>
+      <ol class="adimlar" data-l="en" lang="en">
+        <li><div><h3>Frame</h3><p>Each webcam frame is processed on your computer and dropped at once. No frame is saved or sent.</p></div></li>
+        <li><div><h3>Landmarks</h3><p>Google's MediaPipe Pose Landmarker finds face and shoulder points.</p></div></li>
+        <li><div><h3>Five channels</h3><p>The points become five scale-free measures: neck shortening, head dropping forward, leaning toward the screen, shoulders rolling forward and leaning sideways.</p></div></li>
+        <li><div><h3>Score</h3><p>Each channel is compared with its own threshold, and the largest ratio is the posture score. An exaggerated movement in calibration cannot loosen a threshold, so a careless calibration cannot hide a real slouch.</p></div></li>
+        <li><div><h3>Timing</h3><p>A short warm-up, a settling time when you come back to the desk, the 30-second rule and the hourly budget decide whether an alert appears.</p></div></li>
+      </ol>
+      <div class="gizlilik">
+        <h3><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></h3>
+        <p class="metin" data-l="tr" lang="tr">Bilgisayarında yalnızca sayılar tutulur: skor, süreler ve uyarılar. Uygulama iki tür ağ isteği yapar: günde bir kez yeni sürüm denetimi (ayarlardan kapatılır) ve senin açtığın, isteğe bağlı kalibrasyon paylaşımı.</p>
+        <p class="metin" data-l="en" lang="en">Only numbers are kept on your computer: scores, durations and alerts. The app makes two kinds of network request: a daily check for a new version, which you can turn off in Settings, and optional calibration sharing that you switch on yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-yap">
+    <div class="wrap">
+      <h2 id="b-yap"><span data-l="tr">Nasıl yaptım</span><span data-l="en">How I built it</span></h2>
+      <div class="kayit">
+        <div>
+          <h3><span data-l="tr">Gerçek kayıtla ayarlandı</span><span data-l="en">Tuned on real recordings</span></h3>
+          <p class="metin" data-l="tr" lang="tr">Kuralları, kendi kayıtlı oturumlarımı güncel koda yeniden oynatarak ayarladım; her değişiklik kimsenin ekranına ulaşmadan önce sayılarla karşılaştırıldı. Dört günlük kayıtta toplam uyarı saatte 16'dan 5,4'e indi; gerçek kamburluk yine yakalandı.</p>
+          <p class="metin" data-l="en" lang="en">I tuned the rules by replaying my own recorded sessions against the current code, so every change was compared in numbers before it reached anyone's screen. On four days of recordings, alerts fell from 16 to 5.4 an hour, and real slouching was still caught.</p>
+        </div>
+        <div>
+          <div class="cubuklar" role="img" aria-label="">
+            <div class="cubuk"><b>16</b><i style="height: 10rem"></i><span><span data-l="tr">önce</span><span data-l="en">before</span></span></div>
+            <div class="cubuk sonra"><b data-l="tr">5,4</b><b data-l="en">5.4</b><i style="height: 3.375rem"></i><span><span data-l="tr">sonra</span><span data-l="en">after</span></span></div>
+          </div>
+          <p class="birim"><span data-l="tr">saatte uyarı, dört günlük kayıt</span><span data-l="en">alerts an hour, four days of recordings</span></p>
+        </div>
+      </div>
+
+      <div class="notlar" data-l="tr" lang="tr">
+        <div>
+          <h3>Sahadan teste</h3>
+          <p>Sahada görülen her yeni hata türü, gerçek bir kayıttan kesilmiş bir test parçasına dönüşür. Bu parçalar her gönderimden önce yeniden oynatılır; davranış bozulursa gönderim durur.</p>
+        </div>
+        <div>
+          <h3>Testler ve sürüm</h3>
+          <p>26 test dosyası kamerasız çalışır. GitHub Actions her sürümde kurulum dosyasını derler, temiz bir Windows makinesinde sessizce kurar, uygulamanın kendi denetimini çalıştırır ve kaldırır. Eksik bir modül ya da DLL kimseye ulaşmadan yakalanır.</p>
+        </div>
+        <div>
+          <h3>Odağa saygılı pencereler</h3>
+          <p>Arayüz Tkinter üzerinde Pillow ile çizilir. Köşe uyarısı klavyeyi almaz; isteğe bağlı köşe göstergesi tıklamaları arkadaki uygulamaya geçirir, tam ekran ve sunum sırasında gizlenir (Win32 katmanlı pencereler). Hareketler Windows'un animasyonları azaltma ayarına uyar.</p>
+        </div>
+        <div>
+          <h3>Yapay zekâ ile, kararlar bende</h3>
+          <p>Ürünü, kuralları ve kabul ölçütlerini ben belirledim, kararları ben verdim. Kodun büyük bölümünü yapay zekâ ajanları yazdı; her değişiklik yazılı tasarıma ve testlere karşı incelendi. Kabul denemelerini kendi bilgisayarımda yaptım.</p>
+        </div>
+      </div>
+      <div class="notlar" data-l="en" lang="en">
+        <div>
+          <h3>From the field to a test</h3>
+          <p>Every new kind of mistake seen in real use becomes a test cut from a real recording. Those cuts are replayed before every push, and the push stops if the behavior regresses.</p>
+        </div>
+        <div>
+          <h3>Tests and releases</h3>
+          <p>26 test files run without a camera. For every release, GitHub Actions builds the installer, installs it silently on a clean Windows machine, runs the app's self-test and uninstalls it, so a missing module or DLL is caught before it reaches anyone.</p>
+        </div>
+        <div>
+          <h3>Windows that respect focus</h3>
+          <p>The interface is drawn with Pillow on top of Tkinter. The corner alert never takes the keyboard; the optional corner indicator lets clicks pass through to the app behind it and hides during full-screen apps and presentations (Win32 layered windows). Motion follows the Windows setting for reducing animations.</p>
+        </div>
+        <div>
+          <h3>AI-assisted, my decisions</h3>
+          <p>I set the product, the rules and the acceptance criteria, and I made the calls. AI agents wrote most of the code, and every change was reviewed against a written design and the tests. I ran the acceptance tests on my own machine.</p>
+        </div>
+      </div>
+      <p class="teknoloji soluk" data-l="tr" lang="tr">Python 3.13, MediaPipe Pose Landmarker, OpenCV, Tkinter ve Pillow, Win32 (ctypes), PyInstaller, Inno Setup ve GitHub Actions.</p>
+      <p class="teknoloji soluk" data-l="en" lang="en">Python 3.13, MediaPipe Pose Landmarker, OpenCV, Tkinter and Pillow, Win32 (ctypes), PyInstaller, Inno Setup and GitHub Actions.</p>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-yol">
+    <div class="wrap">
+      <h2 id="b-yol"><span data-l="tr">Eylülden 1.0'a</span><span data-l="en">From September to 1.0</span></h2>
+      <ol class="yol" data-l="tr" lang="tr">
+        <li><time datetime="2026-09">Eylül 2026</time><p>Fikir ve ilk prototip: kamera, vücut noktaları, ilk kurallar.</p></li>
+        <li><time datetime="2026-10">Ekim 2026</time><p>Ham ölçüm kaydı, yanlış ve doğru uyarı etiketleri; kurallar kayıtlar yeniden oynatılarak ayarlandı.</p></li>
+        <li><time datetime="2026-11">Kasım 2026</time><p>Ürün deposu, testler, CI ve Windows kurulum dosyası.</p></li>
+        <li><time datetime="2026-12">Aralık 2026</time><p>Yeni arayüz: pano, rehberli kalibrasyon, köşe göstergesi. Sürüm 1.0.0.</p></li>
+      </ol>
+      <ol class="yol" data-l="en" lang="en">
+        <li><time datetime="2026-09">September 2026</time><p>The idea and a first prototype: webcam, body landmarks, first rules.</p></li>
+        <li><time datetime="2026-10">October 2026</time><p>Raw measurement logs and wrong/right alert labels; the rules were tuned by replaying the recordings.</p></li>
+        <li><time datetime="2026-11">November 2026</time><p>Product repository, tests, CI and a Windows installer.</p></li>
+        <li><time datetime="2026-12">December 2026</time><p>New interface: dashboard, guided calibration, corner indicator. Version 1.0.0.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-dene">
+    <div class="wrap">
+      <h2 id="b-dene"><span data-l="tr">Dene</span><span data-l="en">Try it</span></h2>
+      <p class="metin" data-l="tr" lang="tr">Dik Dur ücretsizdir. Windows 10 ya da 11 (64 bit) ve bir kamera gerekir; ilk açılışta bir buçuk dakikalık bir kalibrasyon ister.</p>
+      <p class="metin" data-l="en" lang="en">Dik Dur is free. You need Windows 10 or 11 (64-bit) and a webcam; the first run asks for a calibration of about a minute and a half.</p>
+      <div class="eylem">
+        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/latest"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
+      </div>
+      <p class="metin soluk" data-l="tr" lang="tr">Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen uyarırsa önce “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç. Her sürüm, kurulum dosyasının SHA-256 özetini de verir.</p>
+      <p class="metin soluk" data-l="en" lang="en">The installer is not code-signed yet. If Windows SmartScreen warns you, choose “More info”, then “Run anyway”. Each release lists the installer's SHA-256 checksum.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Bağlantılar">
+      <a href="https://github.com/ejdenal1/dikdur">GitHub</a>
+      <a href="https://github.com/ejdenal1/dikdur/blob/main/LICENSE"><span data-l="tr">Lisans</span><span data-l="en">License</span></a>
+      <a href="https://forms.gle/Zj39qvtafPZauZE57"><span data-l="tr">Geri bildirim</span><span data-l="en">Feedback</span></a>
+    </nav>
+    <p data-l="tr" lang="tr">© 2026 Deniz Yurd. Tüm hakları saklıdır. Dik Dur ücretsizdir ama açık kaynak değildir; kaynak kodu özeldir.</p>
+    <p data-l="en" lang="en">© 2026 Deniz Yurd. All rights reserved. Dik Dur is free, but it is not open source; the source code is private.</p>
+    <p data-l="tr" lang="tr">Dik Dur tıbbi bir cihaz değildir; teşhis ya da tedavi etmez. Ağrın varsa bir sağlık uzmanına danış. Bu sayfa çerez kullanmaz ve ziyaretini saymaz.</p>
+    <p data-l="en" lang="en">Dik Dur is not a medical device; it does not diagnose or treat anything. If you have pain, talk to a health professional. This page sets no cookies and does not count your visit.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var TITLE = {
+      tr: "Dik Dur: Windows için sessiz bir duruş koçu",
+      en: "Dik Dur: a quiet posture coach for Windows"
+    };
+    // Durum adlari ve uyari metni uygulamanin kendisinden (posture/locales).
+    var T = {
+      tr: {
+        states: ["Dik", "Hafif eğik", "Kambur"],
+        title: "Dik dur",
+        body: "Boynun kısalmış — çeneni geri çek, başını omuzlarından yukarı uzat.",
+        count: function (n) { return "Son bir saatte " + n + "/4 uyarı"; },
+        full: "Bütçe doldu: son bir saatte dört uyarı çıktı, yenisi çıkmaz.",
+        said: "Köşede uyarı: ",
+        bars: "Saatte uyarı: önce 16, sonra 5,4",
+        nav: "Bağlantılar"
+      },
+      en: {
+        states: ["Sitting tall", "Leaning a little", "Slouching"],
+        title: "Sit tall",
+        body: "Your neck is shortened — tuck your chin and reach the top of your head up.",
+        count: function (n) { return "Alerts in the last hour: " + n + "/4"; },
+        full: "Budget used: four alerts in the last hour, so no new one appears.",
+        said: "Corner alert: ",
+        bars: "Alerts an hour: 16 before, 5.4 after",
+        nav: "Links"
+      }
+    };
+    function lang() { return root.getAttribute("data-lang") === "en" ? "en" : "tr"; }
+
+    // Deneme: kaydirici skoru 0..1,4 arasinda verir. Esikler uygulamanin:
+    // <= 0,65 dik, >= 1,0 kambur. Kambur 3 sn surerse (uygulamada 30 sn)
+    // uyari cikar, 5 sn kalir; son bir saatte en fazla 4.
+    var HOLD = 3000, SHOW = 5000, TICK = 100, MAX = 4;
+    var range = document.getElementById("durus");
+    var sym = document.getElementById("simge");
+    var line = sym.querySelector("line");
+    var name = document.getElementById("durum-ad");
+    var fill = document.getElementById("sure-dolu");
+    var alertBox = document.getElementById("uyari");
+    var live = document.getElementById("duyuru");
+    var count = document.getElementById("butce-sayi");
+    var pips = document.querySelectorAll("#tikler i");
+    var full = document.getElementById("butce-dolu");
+    var fullNote = document.getElementById("butce-not");
+    var reset = document.getElementById("sifirla");
+    var bars = document.querySelector(".cubuklar");
+    var nav = document.querySelector("footer nav");
+    var state = 0, held = 0, shownAt = 0, shown = 0, timer = 0;
+
+    function texts() {
+      var t = T[lang()];
+      document.title = TITLE[lang()];
+      name.textContent = t.states[state];
+      range.setAttribute("aria-valuetext", t.states[state]);
+      alertBox.querySelector("b").textContent = t.title;
+      alertBox.querySelector("span").textContent = t.body;
+      count.textContent = t.count(shown);
+      fullNote.textContent = t.full;
+      bars.setAttribute("aria-label", t.bars);
+      nav.setAttribute("aria-label", t.nav);
+    }
+    function isOn() { return alertBox.classList.contains("acik"); }
+    function start() { if (!timer) timer = setInterval(tick, TICK); }
+    function stop() { clearInterval(timer); timer = 0; }
+    function show() {
+      var t = T[lang()];
+      shown += 1;
+      shownAt = performance.now();
+      alertBox.classList.add("acik");
+      for (var i = 0; i < pips.length; i++) pips[i].classList.toggle("dolu", i < shown);
+      live.textContent = t.said + t.title + ". " + t.body;
+      count.textContent = t.count(shown);
+      if (shown >= MAX) full.hidden = false;
+    }
+    function tick() {
+      if (isOn() && performance.now() - shownAt >= SHOW) alertBox.classList.remove("acik");
+      if (state === 2 && !isOn() && shown < MAX) {
+        held += TICK;
+        if (held >= HOLD) { held = 0; show(); }
+      } else if (state !== 2 || shown >= MAX) {
+        held = 0;
+      }
+      fill.style.transform = "scaleX(" + Math.min(held / HOLD, 1) + ")";
+      if (!isOn() && (state !== 2 || shown >= MAX)) stop();
+    }
+    function update() {
+      var s = range.value / 100 * 1.4;
+      state = s >= 1 ? 2 : s > 0.65 ? 1 : 0;
+      sym.setAttribute("data-s", state);
+      name.setAttribute("data-s", state);
+      line.style.transform = "rotate(" + (Math.min(s, 1.4) / 1.4 * 28).toFixed(1) + "deg)";
+      texts();
+      if (state === 2) start();
+    }
+
+    document.getElementById("dil").addEventListener("click", function () {
+      var l = lang() === "tr" ? "en" : "tr";
+      root.lang = l;
+      root.setAttribute("data-lang", l);
+      var u = new URL(location.href);
+      u.searchParams.set("lang", l);
+      history.replaceState(null, "", u);
+      texts();
+    });
+    reset.addEventListener("click", function () {
+      shown = 0; held = 0; full.hidden = true; live.textContent = "";
+      for (var i = 0; i < pips.length; i++) pips[i].classList.remove("dolu");
+      texts();
+      range.focus();
+      if (state === 2) start();
+    });
+    range.addEventListener("input", update);
+    update();
+  })();
+</script>
+</body>
+</html>
