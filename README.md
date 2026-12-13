@@ -1,6 +1,6 @@
 # Dik Dur
 
-[Türkçe](README.tr.md) · [Project page](https://ejdenal1.github.io/dikdur/)
+[Türkçe](README.tr.md) · [Project page](https://ejdenal1.github.io/dikdur/) · [Download for Windows](https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe)
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-2C3A48)
 ![Latest release](https://img.shields.io/github/v/release/ejdenal1/dikdur?label=release&color=2C3A48)
@@ -26,12 +26,25 @@ your focus.**
 
 ## Download
 
-Get the installer from the [latest release](https://github.com/ejdenal1/dikdur/releases/latest)
-(`DikDur-…-Setup.exe`). You need Windows 10 or 11 (64-bit) and a webcam.
+**[Download for Windows](https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe)**
+(Dik Dur 1.0.0, `DikDur-1.0.0-Setup.exe`, 86 MB). You need Windows 10 or 11
+(64-bit) and a webcam.
 
-The installer is not code-signed yet, so Windows SmartScreen may say "Windows
-protected your PC". Choose **More info → Run anyway**. Each release lists the
-installer's SHA-256 checksum.
+1. Open the link on your Windows computer; the download starts at once.
+2. If your browser holds the file because it isn't commonly downloaded, open
+   the downloads list and choose to keep it.
+3. Run the file. The installer is not code-signed yet, so Windows SmartScreen
+   may say "Windows protected your PC". Choose **More info → Run anyway**. No
+   admin rights are needed.
+
+On Windows 11 with **Smart App Control** turned on, setup stops with "Error
+4551: An Application Control policy has blocked this file." Smart App Control
+does not allow unsigned apps, and the installer is not signed yet, so Dik Dur
+can't be installed on those computers for now. Turning the setting off lowers
+protection for the whole computer.
+
+Every release, with its installer's SHA-256 checksum, is on the
+[releases page](https://github.com/ejdenal1/dikdur/releases).
 
 The first run asks for a calibration of about a minute and a half: half a
 minute sitting tall while you work as usual, then three short steps (head

@@ -1,6 +1,6 @@
 # Dik Dur
 
-[English](README.md) · [Proje sayfası](https://ejdenal1.github.io/dikdur/)
+[English](README.md) · [Proje sayfası](https://ejdenal1.github.io/dikdur/) · [Windows için indir](https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe)
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-2C3A48)
 ![Son sürüm](https://img.shields.io/github/v/release/ejdenal1/dikdur?label=s%C3%BCr%C3%BCm&color=2C3A48)
@@ -26,13 +26,24 @@ vermeni hatırlatır.
 
 ## İndir
 
-Kurulum dosyasını [son sürümden](https://github.com/ejdenal1/dikdur/releases/latest)
-indir (`DikDur-…-Setup.exe`). Windows 10 ya da 11 (64 bit) ve bir kamera
-gerekir.
+**[Windows için indir](https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe)** (Dik Dur 1.0.0, `DikDur-1.0.0-Setup.exe`,
+86 MB). Windows 10 ya da 11 (64 bit) ve bir kamera gerekir.
 
-Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen "Windows
-bilgisayarınızı korudu" diyebilir. **Ek bilgi → Yine de çalıştır** seç. Her
-sürüm, kurulum dosyasının SHA-256 özetini de verir.
+1. Bağlantıyı Windows bilgisayarında aç; indirme hemen başlar.
+2. Tarayıcın dosyayı sık indirilmediği için tutarsa, indirilenler listesinde
+   dosyanın yanındaki seçeneklerden saklamayı seç.
+3. Dosyayı çalıştır. Kurulum dosyası henüz kod imzalı değil; Windows
+   SmartScreen "Windows bilgisayarınızı korudu" diyebilir. **Ek bilgi → Yine
+   de çalıştır** seç. Yönetici izni gerekmez.
+
+Windows 11'de **Akıllı Uygulama Denetimi** açıksa kurulum "Hata 4551: Uygulama
+Denetimi ilkesi bu dosyayı engelledi" diyerek durur. Bu denetim imzasız
+uygulamalara izin vermiyor; kurulum dosyası şimdilik imzasız olduğu için Dik
+Dur o bilgisayarlara kurulamaz. Ayarı kapatmak bütün bilgisayarın korumasını
+azaltır.
+
+Bütün sürümler ve kurulum dosyalarının SHA-256 özetleri
+[sürümler sayfasında](https://github.com/ejdenal1/dikdur/releases).
 
 İlk açılışta bir buçuk dakikalık kalibrasyon istenir: yarım dakika her zamanki
 gibi çalışırken dik oturursun, sonra üç kısa adımda (başını öne uzatma, ekrana

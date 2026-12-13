@@ -244,6 +244,10 @@
   .adimlar li { counter-increment: adim; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; }
   .adimlar li::before { content: counter(adim); font: 600 2rem/1 var(--display); color: var(--sis); }
   .adimlar p { margin-top: 0.375rem; }
+  .kurulum { gap: 1.25rem; max-width: 40rem; margin-top: 2.5rem; }
+  .kurulum li { grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; }
+  .kurulum li::before { font-size: 1.5rem; }
+  .kurulum p { margin-top: 0; }
   .gizlilik { margin-top: 3.5rem; max-width: 46rem; }
 
   .kayit { display: grid; gap: 2.5rem; margin-top: 3rem; align-items: center; }
@@ -310,11 +314,11 @@
       <p class="on-soz" data-l="tr" lang="tr">Dik Dur, Windows için bir duruş koçu. Kameranla nasıl oturduğunu izler; kamburluk 30 saniye sürerse ekranın köşesinde kısa bir not gösterir. Görüntü bilgisayarından çıkmaz.</p>
       <p class="on-soz" data-l="en" lang="en">Dik Dur (Turkish for “sit up straight”) is a posture coach for Windows. It watches how you sit through your webcam, and when a slouch lasts 30 seconds, a short note appears in the corner of your screen. Video never leaves your computer.</p>
       <div class="eylem">
-        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/latest"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
+        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
         <a href="https://github.com/ejdenal1/dikdur"><span data-l="tr">GitHub sayfası</span><span data-l="en">GitHub page</span></a>
       </div>
-      <p class="ince" data-l="tr" lang="tr">Ücretsiz. Windows 10 ve 11 (64 bit) için; bir kamera gerekir.</p>
-      <p class="ince" data-l="en" lang="en">Free. For Windows 10 and 11 (64-bit); you need a webcam.</p>
+      <p class="ince" data-l="tr" lang="tr">Ücretsiz. Windows 10 ve 11 (64 bit) için; bir kamera gerekir. Kurulum dosyası 86 MB; bir uyarı çıkarsa <a href="#b-dene">kurulum adımlarına</a> bak.</p>
+      <p class="ince" data-l="en" lang="en">Free. For Windows 10 and 11 (64-bit); you need a webcam. The installer is 86 MB; if a warning appears, follow the <a href="#b-dene">install steps</a>.</p>
     </div>
 
     <figure class="deneme">
@@ -503,13 +507,27 @@
   <section class="bolum" aria-labelledby="b-dene">
     <div class="wrap">
       <h2 id="b-dene"><span data-l="tr">Dene</span><span data-l="en">Try it</span></h2>
-      <p class="metin" data-l="tr" lang="tr">Dik Dur ücretsizdir. Windows 10 ya da 11 (64 bit) ve bir kamera gerekir; ilk açılışta bir buçuk dakikalık bir kalibrasyon ister.</p>
-      <p class="metin" data-l="en" lang="en">Dik Dur is free. You need Windows 10 or 11 (64-bit) and a webcam; the first run asks for a calibration of about a minute and a half.</p>
+      <p class="metin" data-l="tr" lang="tr">Dik Dur ücretsizdir. Windows 10 ya da 11 (64 bit) ve bir kamera gerekir.</p>
+      <p class="metin" data-l="en" lang="en">Dik Dur is free. You need Windows 10 or 11 (64-bit) and a webcam.</p>
       <div class="eylem">
-        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/latest"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
+        <a class="dugme" href="https://github.com/ejdenal1/dikdur/releases/download/v1.0.0/DikDur-1.0.0-Setup.exe"><span data-l="tr">Windows için indir</span><span data-l="en">Download for Windows</span></a>
       </div>
-      <p class="metin soluk" data-l="tr" lang="tr">Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen uyarırsa önce “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç. Her sürüm, kurulum dosyasının SHA-256 özetini de verir.</p>
-      <p class="metin soluk" data-l="en" lang="en">The installer is not code-signed yet. If Windows SmartScreen warns you, choose “More info”, then “Run anyway”. Each release lists the installer's SHA-256 checksum.</p>
+      <ol class="adimlar kurulum" data-l="tr" lang="tr">
+        <li><p>Düğmeye Windows bilgisayarından bas; kurulum dosyası (86 MB) hemen iner. Telefona kurulmaz.</p></li>
+        <li><p>Tarayıcın dosyayı sık indirilmediği için tutarsa, indirilenler listesinde dosyanın yanındaki seçeneklerden saklamayı seç.</p></li>
+        <li><p>Dosyayı çalıştır. Kurulum dosyası henüz kod imzalı değil; Windows SmartScreen uyarırsa önce “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç. Yönetici izni gerekmez.</p></li>
+        <li><p>İlk açılışta yaklaşık bir buçuk dakikalık bir kalibrasyon var: yarım dakika her zamanki gibi çalışırken dik otur, sonra üç kısa adımda her zamanki kamburluğunu abartmadan göster.</p></li>
+      </ol>
+      <ol class="adimlar kurulum" data-l="en" lang="en">
+        <li><p>Press the button on your Windows computer; the installer (86 MB) downloads at once. It does not install on a phone.</p></li>
+        <li><p>If your browser holds the file because it isn't commonly downloaded, open the downloads list and choose to keep it.</p></li>
+        <li><p>Run the file. The installer is not code-signed yet: if Windows SmartScreen warns you, choose “More info”, then “Run anyway”. No admin rights are needed.</p></li>
+        <li><p>The first run asks for a calibration of about a minute and a half: sit tall for half a minute while you work as usual, then show your usual slouch in three short steps, without exaggerating.</p></li>
+      </ol>
+      <p class="metin soluk" data-l="tr" lang="tr">Windows 11'de Akıllı Uygulama Denetimi açıksa kurulum “Hata 4551: Uygulama Denetimi ilkesi bu dosyayı engelledi” diyerek durur. Bu denetim imzasız uygulamalara izin vermiyor; kurulum dosyası şimdilik imzasız olduğu için Dik Dur o bilgisayarlara kurulamaz. Ayarı kapatmak bütün bilgisayarın korumasını azaltır.</p>
+      <p class="metin soluk" data-l="en" lang="en">On Windows 11 with Smart App Control turned on, setup stops with “Error 4551: An Application Control policy has blocked this file.” Smart App Control does not allow unsigned apps, and the installer is not signed yet, so Dik Dur can't be installed on those computers for now. Turning the setting off lowers protection for the whole computer.</p>
+      <p class="metin soluk" data-l="tr" lang="tr">Bütün sürümler ve kurulum dosyalarının SHA-256 özetleri GitHub'daki <a href="https://github.com/ejdenal1/dikdur/releases">sürümler sayfasında</a>.</p>
+      <p class="metin soluk" data-l="en" lang="en">Every release, with its installer's SHA-256 checksum, is on the <a href="https://github.com/ejdenal1/dikdur/releases">releases page</a> on GitHub.</p>
     </div>
   </section>
 </main>
